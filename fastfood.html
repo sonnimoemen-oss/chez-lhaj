@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEZ EL HAJ - Menu Chef Bechir</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf0;
+    color: #4e1712;
+}
+header {
+    background: #7b241c;
+    color: white;
+    text-align: center;
+    padding: 35px 190px;
+    position: relative;
+    overflow: hidden;
+    min-height: 170px;
+}
+.left-image {
+    position: absolute;
+    left: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 170px;
+    height: 170px;
+    background-image: url("logo4.jpeg");
+    background-size: cover;
+    background-position: center;
+    border-radius: 15px;
+    border: 3px solid #ffc857;
+}
+.time-right {
+    position: absolute;
+    right: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #4e1712;
+    color: #ffc857;
+    border: 2px solid #ffc857;
+    border-radius: 12px;
+    padding: 15px;
+    width: 145px;
+    text-align: center;
+}
+#date {
+    font-size: 17px;
+    font-weight: bold;
+}
+.time-label {
+    display: block;
+    color: white;
+    font-size: 11px;
+    margin-top: 5px;
+}
+header h1, header h2, header p {
+    position: relative;
+    z-index: 2;
+}
+.language-box {
+    text-align: center;
+    padding: 20px;
+}
+select {
+    padding: 10px 18px;
+    border: 2px solid #7b241c;
+    border-radius: 25px;
+    background: white;
+    color: #4e1712;
+    font-weight: bold;
+}
+.back {
+    display: inline-block;
+    background: #ffc857;
+    color: #4e1712;
+    padding: 12px 24px;
+    margin: 0 15px 15px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+section {
+    padding: 22px 15px;
+    text-align: center;
+}
+section h2 {
+    color: #7b241c;
+    margin-bottom: 18px;
+}
+.menu {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    max-width: 1150px;
+    margin: auto;
+}
+.category {
+    background: white;
+    padding: 18px;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px #0002;
+}
+.category h3 {
+    color: #7b241c;
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+    border-bottom: 2px solid #ffc857;
+}
+.food-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee0d0;
+    text-align: left;
+}
+.food-item:last-child {
+    border-bottom: none;
+}
+.food-name {
+    font-weight: 600;
+}
+.price {
+    font-weight: bold;
+    color: #7b241c;
+    white-space: nowrap;
+}
+footer {
+    background: #4e1712;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+[dir="rtl"] .food-item {
+    text-align: right;
+}
+@media(max-width:600px) {
+    header {
+        padding: 30px 65px;
+        min-height: 130px;
+    }
+    .left-image {
+        left: 4px;
+        width: 55px;
+        height: 65px;
+    }
+    .time-right {
+        right: 4px;
+        width: 58px;
+        padding: 5px 2px;
+    }
+    #date {
+        font-size: 9px;
+    }
+    .time-label {
+        font-size: 7px;
+    }
+    header h1 {
+        font-size: 20px;
+    }
+    header h2 {
+        font-size: 15px;
+    }
+    .menu {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+<header>
+    <div class="left-image"></div>
+    <h1>🍽️ CHEZ EL HAJ</h1>
+    <h2 id="pageTitle">MENU CHEF BECHIR</h2>
+    <p id="pageSubtitle">Notre menu selon votre choix</p>
+    <div class="time-right">
+        <div id="date"></div>
+        <span class="time-label" id="dateLabel">AUJOURD'HUI</span>
+    </div>
+</header>
+<div class="language-box">
+    🌐
+    <select id="language" onchange="changeLanguage()">
+        <option value="fr">Français 🇫🇷</option>
+        <option value="en">English 🇬🇧</option>
+        <option value="ar">العربية 🇹🇳</option>
+    </select>
+</div>
+<a href="menu final.html" class="back" id="backButton">
+    ← RETOUR À L'ACCUEIL
+</a>
+<main id="menuContent"></main>
+<footer>
+    <p>©️ 2026 CHEZ EL HAJ</p>
+</footer>
+<script>
+const menus = {
+fr: {
+    title: "MENU CHEF BECHIR",
+    subtitle: "Notre menu selon votre choix",
+    back: "← RETOUR À L'ACCUEIL",
+    sections: [
+        /* 1. SANDWICHES & MLAWI */
+        {
+            title: "🥪 Sandwiches & Mlawi",
+            categories: [
+                {
+                    name: "Sandwiches",
+                    items: [
+                        ["Sardine", 4],
+                        ["Merguez", 6],
+                        ["Escalope", 6],
+                        ["Chawarma", 6],
+                        ["Kafteji", 5]
+                    ]
+                },
+                {
+                    name: "Mlawi",
+                    items: [
+                        ["Escalope", 6],
+                        ["Chawarma", 6],
+                        ["Thon", 6],
+                        ["Fruits de mer", 7]
+                    ]
+                }
+            ]
+        },
+        /* 2. OJJA & OMELETTES */
+        {
+            title: "🍳 Ojja & Omelettes",
+            categories: [
+                {
+                    name: "Ojja",
+                    items: [
+                        ["Fruits de mer", 12],
+                        ["Merguez", 10],
+                        ["Escalope", 10],
+                        ["Thon", 8],
+                        ["Nature", 5]
+                    ]
+                },
+                {
+                    name: "Omelettes",
+                    items: [
+                        ["Nature", 4],
+                        ["Thon", 5],
+                        ["Fruits de mer", 6],
+                        ["Orientale", 7]
+                    ]
+                }
+            ]
+        },
+        /* 3. SOUPS & SALADS */
+        {
+            title: "🥣 Soupes & Salades",
+            categories: [
+                {
+                    name: "Chorba",
+                    items: [
+                        ["Chorba au poisson", 5],
+                        ["Chorba aux crevettes", 6],
+                        ["Chorba au poulpe", 6],
+                        ["Chorba fruits de mer", 7]
+                    ]
+                },
+                {
+                    name: "Salades",
+                    items: [
+                        ["Salade fruits de mer", 12],
+                        ["Salade tunisienne", 7],
+                        ["Salade méchouia", 7]
+                    ]
+                }
+            ]
+        },
+        /* 4. BRIK */
+        {
+            title: "🥟 Brik",
+            categories: [
+                {
+                    name: "Brik",
+                    items: [
+                        ["Brik fruits de mer", 6],
+                        ["Brik normal", 2.5],
+                        ["Brik au thon", 3.5],
+                        ["Brik Dandouni", 3]
+                    ]
+                }
+            ]
+        },
+        /* 5. CHAPATI */
+        {
+            title: "🌯 Chapati",
+            categories: [
+                {
+                    name: "Chapati",
+                    items: [
+                        ["Chapati Mahdia", 4],
+                        ["Double Double", 6],
+                        ["Chapati crevettes", 7]
+                    ]
+                }
+            ]
+        },
+        /* 6. PLATES */
+        {
+            title: "🍽️ Nos Assiettes",
+            categories: [
+                {
+                    name: "Assiettes",
+                    items: [
+                        ["Fruits de mer sautés", 12],
+                        ["Kafteji", 7],
+                        ["Makli", 7],
+                        ["Assiette tunisienne", 7],
+                        ["Fruits de mer", 10]
+                    ]
+                }
+            ]
+        },
+        /* 7. FAVOURITE BOXES */
+        {
+            title: "🦐 LES BOXES PRÉFÉRÉES",
+            categories: [
+                {
+                    name: "Boxes Chef Bechir",
+                    items: [
+                        ["Crevette panée", 17],
+                        ["Crevette panée + Calamar doré", 20],
+                        ["Crevette + frites", 13],
+                        ["Escalope + frites", 13]
+                    ]
+                }
+            ]
+        },
+        /* 8. GRILLED DISHES */
+        {
+            title: "🔥 Grillades",
+            categories: [
+                {
+                    name: "Grillades",
+                    items: [
+                        ["Assortiment grillé", 15],
+                        ["Assortiment spécial", 20],
+                        ["Grande sélection grillée", 22]
+                    ]
+                }
+            ]
+        },
+        /* 9. TUNISIAN SPECIALTIES */
+        {
+            title: "🍲 Spécialités tunisiennes",
+            categories: [
+                {
+                    name: "Kamounia",
+                    items: [
+                        ["Aux crevettes", 15],
+                        ["Nature", 10]
+                    ]
+                }
+            ]
+        },
+        /* 10. EXTRAS */
+        {
+            title: "🍤 Suppléments",
+            categories: [
+                {
+                    name: "Suppléments",
+                    items: [
+                        ["Brochette crevette grillée", null],
+                        ["Crevette panée", null],
+                        ["Poulpe grillé", null],
+                        ["Chevrette grillée", null],
+                        ["Fromage mozzarella", null],
+                        ["Fruits de mer", null],
+                        ["Frites", null],
+                        ["Œuf", null]
+                    ]
+                }
+            ]
+        },
+        /* 11. DRINKS */
+        {
+            title: "🥤 Boissons",
+            categories: [
+                {
+                    name: "Boissons",
+                    items: [
+                        ["Eau minérale 0.5 L", 1],
+                        ["Eau minérale 1 L", 1.5],
+                        ["Boissons gazeuses", 2],
+                        ["Jus", 2.8]
+                    ]
+                }
+            ]
+        }
+    ]
+},
+en: {
+    title: "CHEF BECHIR MENU",
+    subtitle: "Choose your favourite food",
+    back: "← BACK TO HOME",
+    sections: [
+        /* 1. SANDWICHES & MLAWI */
+        {
+            title: "🥪 Sandwiches & Mlawi",
+            categories: [
+                {
+                    name: "Sandwiches",
+                    items: [
+                        ["Sardine", 4],
+                        ["Merguez", 6],
+                        ["Escalope", 6],
+                        ["Shawarma", 6],
+                        ["Kafteji", 5]
+                    ]
+                },
+                {
+                    name: "Mlawi",
+                    items: [
+                        ["Escalope", 6],
+                        ["Shawarma", 6],
+                        ["Tuna", 6],
+                        ["Seafood", 7]
+                    ]
+                }
+            ]
+        },
+        /* 2. OJJA & OMELETTES */
+        {
+            title: "🍳 Ojja & Omelettes",
+            categories: [
+                {
+                    name: "Ojja",
+                    items: [
+                        ["Seafood", 12],
+                        ["Merguez", 10],
+                        ["Escalope", 10],
+                        ["Tuna", 8],
+                        ["Classic", 5]
+                    ]
+                },
+                {
+                    name: "Omelettes",
+                    items: [
+                        ["Classic", 4],
+                        ["Tuna", 5],
+                        ["Seafood", 6],
+                        ["Oriental", 7]
+                    ]
+                }
+            ]
+        },
+        /* 3. SOUPS & SALADS */
+        {
+            title: "🥣 Soups & Salads",
+            categories: [
+                {
+                    name: "Soup",
+                    items: [
+                        ["Fish soup", 5],
+                        ["Shrimp soup", 6],
+                        ["Octopus soup", 6],
+                        ["Seafood soup", 7]
+                    ]
+                },
+                {
+                    name: "Salads",
+                    items: [
+                        ["Seafood salad", 12],
+                        ["Tunisian salad", 7],
+                        ["Mechouia salad", 7]
+                    ]
+                }
+            ]
+        },
+        /* 4. BRIK */
+        {
+            title: "🥟 Brik",
+            categories: [
+                {
+                    name: "Brik",
+                    items: [
+                        ["Seafood Brik", 6],
+                        ["Classic Brik", 2.5],
+                        ["Tuna Brik", 3.5],
+                        ["Dandouni Brik", 3]
+                    ]
+                }
+            ]
+        },
+        /* 5. CHAPATI */
+        {
+            title: "🌯 Chapati",
+            categories: [
+                {
+                    name: "Chapati",
+                    items: [
+                        ["Mahdia Chapati", 4],
+                        ["Double Double", 6],
+                        ["Shrimp Chapati", 7]
+                    ]
+                }
+            ]
+        },
+        /* 6. PLATES */
+        {
+            title: "🍽️ Our Plates",
+            categories: [
+                {
+                    name: "Plates",
+                    items: [
+                        ["Sautéed Seafood", 12],
+                        ["Kafteji", 7],
+                        ["Fried Dish", 7],
+                        ["Tunisian Plate", 7],
+                        ["Seafood Plate", 10]
+                    ]
+                }
+            ]
+        },
+        /* 7. FAVOURITE BOXES */
+        {
+            title: "🦐 FAVOURITE BOXES",
+            categories: [
+                {
+                    name: "Chef Bechir Boxes",
+                    items: [
+                        ["Breaded shrimp", 17],
+                        ["Breaded shrimp + golden calamari", 20],
+                        ["Shrimp + fries", 13],
+                        ["Escalope + fries", 13]
+                    ]
+                }
+            ]
+        },
+        /* 8. GRILLED DISHES */
+        {
+            title: "🔥 Grilled Dishes",
+            categories: [
+                {
+                    name: "Grill",
+                    items: [
+                        ["Mixed grilled plate", 15],
+                        ["Special grilled plate", 20],
+                        ["Large grilled selection", 22]
+                    ]
+                }
+            ]
+        },
+        /* 9. TUNISIAN SPECIALTIES */
+        {
+            title: "🍲 Tunisian Specialties",
+            categories: [
+                {
+                    name: "Kamounia",
+                    items: [
+                        ["Shrimp", 15],
+                        ["Classic", 10]
+                    ]
+                }
+            ]
+        },
+        /* 10. EXTRAS */
+        {
+            title: "🍤 Extras",
+            categories: [
+                {
+                    name: "Extras",
+                    items: [
+                        ["Grilled shrimp skewer", null],
+                        ["Breaded shrimp", null],
+                        ["Grilled octopus", null],
+                        ["Grilled shrimp", null],
+                        ["Mozzarella cheese", null],
+                        ["Seafood", null],
+                        ["French fries", null],
+                        ["Egg", null]
+                    ]
+                }
+            ]
+        },
+        /* 11. DRINKS */
+        {
+            title: "🥤 Drinks",
+            categories: [
+                {
+                    name: "Drinks",
+                    items: [
+                        ["Mineral water 0.5 L", 1],
+                        ["Mineral water 1 L", 1.5],
+                        ["Soft drinks", 2],
+                        ["Juice", 2.8]
+                    ]
+                }
+            ]
+        }
+    ]
+},
+ar: {
+    title: "قائمة الشيف بشير",
+    subtitle: "اختاروا أكلاتكم المفضلة",
+    back: "← العودة إلى الرئيسية",
+    sections: [
+        /* 1. SANDWICHES & MLAWI */
+        {
+            title: "🥪 كسكروت وملاوي",
+            categories: [
+                {
+                    name: "كسكروت",
+                    items: [
+                        ["سردينة", 4],
+                        ["مرقاز", 6],
+                        ["إسكالوب", 6],
+                        ["شاورما", 6],
+                        ["كفتاجي", 5]
+                    ]
+                },
+                {
+                    name: "ملاوي",
+                    items: [
+                        ["إسكالوب", 6],
+                        ["شاورما", 6],
+                        ["تن", 6],
+                        ["فواكه البحر", 7]
+                    ]
+                }
+            ]
+        },
+        /* 2. OJJA & OMELETTES */
+        {
+            title: "🍳 عجة وأوملات",
+            categories: [
+                {
+                    name: "عجة",
+                    items: [
+                        ["فواكه البحر", 12],
+                        ["مرقاز", 10],
+                        ["إسكالوب", 10],
+                        ["تن", 8],
+                        ["عادية", 5]
+                    ]
+                },
+                {
+                    name: "أوملات",
+                    items: [
+                        ["عادية", 4],
+                        ["تن", 5],
+                        ["فواكه البحر", 6],
+                        ["شرقية", 7]
+                    ]
+                }
+            ]
+        },
+        /* 3. SOUPS & SALADS */
+        {
+            title: "🥣 شربة وسلطات",
+            categories: [
+                {
+                    name: "شربة",
+                    items: [
+                        ["شربة بالحوت", 5],
+                        ["شربة بالكريفات", 6],
+                        ["شربة بالقارنيط", 6],
+                        ["شربة فواكه البحر", 7]
+                    ]
+                },
+                {
+                    name: "سلطات",
+                    items: [
+                        ["سلطة فواكه البحر", 12],
+                        ["سلطة تونسية", 7],
+                        ["سلطة مشوية", 7]
+                    ]
+                }
+            ]
+        },
+        /* 4. BRIK */
+        {
+            title: "🥟 بريك",
+            categories: [
+                {
+                    name: "بريك",
+                    items: [
+                        ["بريك فواكه البحر", 6],
+                        ["بريك عادي", 2.5],
+                        ["بريك تن", 3.5],
+                        ["بريك دندوني", 3]
+                    ]
+                }
+            ]
+        },
+        /* 5. CHAPATI */
+        {
+            title: "🌯 شباتي",
+            categories: [
+                {
+                    name: "شباتي",
+                    items: [
+                        ["شباتي المهدية", 4],
+                        ["دوبل دوبل", 6],
+                        ["شباتي كريفات", 7]
+                    ]
+                }
+            ]
+        },
+        /* 6. PLATES */
+        {
+            title: "🍽️ صحون",
+            categories: [
+                {
+                    name: "صحون",
+                    items: [
+                        ["فواكه البحر سوتي", 12],
+                        ["كفتاجي", 7],
+                        ["مقلي", 7],
+                        ["صحن تونسي", 7],
+                        ["فواكه البحر", 10]
+                    ]
+                }
+            ]
+        },
+        /* 7. FAVOURITE BOXES */
+        {
+            title: "🦐 الوجبات المفضلة",
+            categories: [
+                {
+                    name: "وجبات الشيف بشير",
+                    items: [
+                        ["قريد مقلي", 17],
+                        ["قريد مقلي + كالامار ذهبي", 20],
+                        ["قريد + بطاطا", 13],
+                        ["إسكالوب + بطاطا", 13]
+                    ]
+                }
+            ]
+        },
+        /* 8. GRILLED DISHES */
+        {
+            title: "🔥 مشويات",
+            categories: [
+                {
+                    name: "مشويات",
+                    items: [
+                        ["مشويات مشكلة", 15],
+                        ["مشويات خاصة", 20],
+                        ["تشكيلة مشويات كبيرة", 22]
+                    ]
+                }
+            ]
+        },
+        /* 9. TUNISIAN SPECIALTIES */
+        {
+            title: "🍲 أكلات تونسية",
+            categories: [
+                {
+                    name: "كمونية",
+                    items: [
+                        ["قريد", 15],
+                        ["عادية", 10]
+                    ]
+                }
+            ]
+        },
+        /* 10. EXTRAS */
+        {
+            title: "🍤 إضافات",
+            categories: [
+                {
+                    name: "إضافات",
+                    items: [
+                        ["سفود قريد مشوي", null],
+                        ["قريد مقلي", null],
+                        ["قارنيط مشوي", null],
+                        ["قريد مشوي", null],
+                        ["جبن موزاريلا", null],
+                        ["فواكه البحر", null],
+                        ["بطاطا مقلية", null],
+                        ["بيض", null]
+                    ]
+                }
+            ]
+        },
+        /* 11. DRINKS */
+        {
+            title: "🥤 مشروبات",
+            categories: [
+                {
+                    name: "مشروبات",
+                    items: [
+                        ["ماء معدني نصف لتر", 1],
+                        ["ماء معدني لتر", 1.5],
+                        ["مشروبات غازية", 2],
+                        ["عصير", 2.8]
+                    ]
+                }
+            ]
+        }
+    ]
+}
+};
+function renderMenu(language) {
+    const data = menus[language];
+    document.getElementById("pageTitle").textContent = data.title;
+    document.getElementById("pageSubtitle").textContent = data.subtitle;
+    document.getElementById("backButton").textContent = data.back;
+    const main = document.getElementById("menuContent");
+    main.innerHTML = "";
+    data.sections.forEach(section => {
+        const sectionElement = document.createElement("section");
+        const title = document.createElement("h2");
+        title.textContent = section.title;
+        sectionElement.appendChild(title);
+        const menu = document.createElement("div");
+        menu.className = "menu";
+        section.categories.forEach(category => {
+            const card = document.createElement("div");
+            card.className = "category";
+            const heading = document.createElement("h3");
+            heading.textContent = category.name;
+            card.appendChild(heading);
+            category.items.forEach(item => {
+                const row = document.createElement("div");
+                row.className = "food-item";
+                const name = document.createElement("span");
+                name.className = "food-name";
+                name.textContent = item[0];
+                const price = document.createElement("span");
+                price.className = "price";
+                if (item[1] !== null) {
+                    price.textContent = item[1].toFixed(3) + " DT";
+                }
+                row.appendChild(name);
+                row.appendChild(price);
+                card.appendChild(row);
+            });
+            menu.appendChild(card);
+        });
+        sectionElement.appendChild(menu);
+        main.appendChild(sectionElement);
+    });
+}
+function changeLanguage() {
+    const language = document.getElementById("language").value;
+    document.documentElement.lang = language;
+    document.documentElement.dir =
+        language === "ar" ? "rtl" : "ltr";
+    renderMenu(language);
+}
+function updateDate() {
+    const today = new Date();
+    document.getElementById("date").textContent =
+        today.toLocaleDateString("fr-TN");
+}
+updateDate();
+renderMenu("fr");
+</script>
+</body>
+</html>

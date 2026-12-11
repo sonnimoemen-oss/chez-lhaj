@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CHEZ EL HAJ - الحاج</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 5px;
+  padding: 0;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: #fffaf0;
+  color: #333;
+}
+header {
+  background: #7b241c;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+nav {
+  background: #4e1712;
+  padding: 15px;
+  text-align: center;
+}
+nav a {
+  background: #ffc857;
+  color: #4e1712;
+  padding: 20px 24px;
+  margin: 0 15px 15px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+#language {
+  background: #ffc857;
+  color: #4e1712;
+  padding: 20px 24px;
+  margin: 0 15px 15px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+}
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 560px;
+  background: #000;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("logo5.jpeg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  opacity: 0.85;
+}
+.hero h2,
+.hero p {
+  position: relative;
+  z-index: 1;
+  text-shadow: 2px 2px 8px black;
+}
+.hero h2 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+section {
+  padding: 40px 20px;
+  text-align: center;
+}
+section h2 {
+  color: #7b241c;
+  margin-bottom: 25px;
+}
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+.dish {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #0002;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.dish:hover {
+  transform: translateY(-6px);
+}
+.dish img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+.dish h3 {
+  padding: 15px;
+  color: #7b241c;
+}
+.recipe {
+  display: none;
+  max-width: 800px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: left;
+  box-shadow: 0 3px 12px #0002;
+}
+.recipe.active {
+  display: block;
+}
+.recipe h3 {
+  color: #7b241c;
+  margin: 15px 0;
+}
+.recipe p {
+  line-height: 1.8;
+}
+/* CONTACT */
+.contact {
+  background: #fff3df;
+  padding: 45px 20px;
+  text-align: center;
+}
+.contact h2 {
+  color: #7b241c;
+}
+.contact p {
+  margin: 18px;
+  font-size: 18px;
+}
+.contact .example {
+  font-size: 13px;
+  color: #777;
+}
+footer {
+  background: #4e1712;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+html[dir="rtl"] .recipe {
+  text-align: right;
+}
+@media (max-width: 600px) {
+  nav a {
+    display: inline-block;
+    margin: 8px;
+  }
+  .hero h2 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>CHEZ EL HAJ - الحاج</h1>
+  <p data-i18n="traditional">Cuisine Tunisienne Traditionnelle</p>
+</header>
+<nav>
+  <a href="#home" data-i18n="home">Accueil</a>
+  <a href="#menu" data-i18n="recipes">Notre Specialite</a>
+  <a href="#contact" data-i18n="contact">Contact</a>
+  <a href="fastfood.html" data-i18n="menu">Fastfood Menu</a>
+  <select id="language" onchange="changeLanguage(this.value)">
+    <option value="fr">🇫🇷 Français</option>
+    <option value="ar">🇹🇳 العربية</option>
+    <option value="en">🇬🇧 English</option>
+  </select>
+</nav>
+<div class="hero" id="home"></div>
+<section id="menu">
+  <h2 data-i18n="discover">Notre Specialite</h2>
+  <div class="menu">
+    <div class="dish" onclick="showRecipe('mtabga')">
+      <img
+        src="https://primary.jwwb.nl/public/m/z/a/temp-oyvlcrjsxtxrjliqiqxn/iqi5ix/dc1112b6-f325-4f6d-9c94-aef5f9e35ad4.jpeg?enable=upscale&enable-io=true&fit=bounds&width=1200"
+        alt="Mtabga"
+      />
+      <h3 data-i18n="mtabga">Mtabga Tunisienne</h3>
+    </div>
+    <div class="dish" onclick="showRecipe('salade')">
+      <img
+        src="salade.jpeg"
+        alt="Salade de fruits de mer"
+      />
+      <h3 data-i18n="couscous">Salade de fruits de mer</h3>
+    </div>
+    <div class="dish" onclick="showRecipe('macarouna')">
+      <img
+        src="makarouna.jpeg"
+        alt="Spaghetti aux fruits de mer"
+      />
+      <h3 data-i18n="macarouna">Spaghetti aux fruits de mer</h3>
+    </div>
+    <div class="dish" onclick="showRecipe('ojja')">
+      <img
+        src="ija.jpeg"
+        alt="Ojja aux fruits de mer"
+      />
+      <h3 data-i18n="ojja">Ojja aux fruits de mer</h3>
+    </div>
+  </div>
+</section>
+<section id="recipes">
+  <h2 data-i18n="recipeTitle">Nos Recettes</h2>
+  <!-- MTABGA -->
+  <div class="recipe" id="mtabga">
+    <h2 data-i18n="mtabga">Mtabga Tunisienne</h2>
+    <h3 data-i18n="ingredients">Ingrédients</h3>
+    <p data-i18n="mtabgaIng">
+      Farine, semoule, huile d'olive, oignons, tomates, harissa et épices.
+    </p>
+    
+  </div>
+  <!-- SEAFOOD SALAD -->
+  <div class="recipe" id="salade">
+    <h2 data-i18n="couscous">Salade de fruits de mer</h2>
+    <h3 data-i18n="ingredients">Ingrédients</h3>
+    <p data-i18n="couscousIng">
+      Crevettes, calamars, moules, laitue, tomates, concombre, citron,
+      huile d'olive et persil.
+    </p>
+    
+  </div>
+  <!-- SEAFOOD SPAGHETTI -->
+  <div class="recipe" id="macarouna">
+    <h2 data-i18n="macarouna">Spaghetti aux fruits de mer</h2>
+    <h3 data-i18n="ingredients">Ingrédients</h3>
+    <p data-i18n="macarounaIng">
+      Spaghetti, crevettes, calamars, moules, tomates, ail, oignons,
+      huile d'olive, persil et épices.
+    </p>
+    
+  </div>
+  <!-- SEAFOOD OJJA -->
+  <div class="recipe" id="ojja">
+    <h2 data-i18n="ojja">Ojja aux fruits de mer</h2>
+    <h3 data-i18n="ingredients">Ingrédients</h3>
+    <p data-i18n="ojjaIng">
+      Crevettes, calamars, moules, œufs, tomates, poivrons,
+      ail, harissa, huile d'olive et épices.
+    </p>
+  </div>
+</section>
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <h2 data-i18n="contactTitle">Contactez-nous</h2>
+  <p>
+    📞 <strong data-i18n="phone">Téléphone :</strong>
+    +216 58 909 400
+  </p>
+  <p>
+    📞 <strong data-i18n="text">Livraison :</strong>
+    ZigZag Delivery
+  </p>
+  <p>
+    📍 <strong data-i18n="address">Adresse :</strong>
+    rue de tripoli / avenue taieb mhiri mahdia
+  </p>
+  <p class="example" data-i18n="example">
+    Coordonnées fictives – à remplacer.
+  </p>
+</section>
+<footer>
+  <h2 style="color: white">CHEZ EL HAJ - الحاج</h2>
+  <p data-i18n="thanks">Merci de votre visite !</p>
+</footer>
+<script>
+function showRecipe(id) {
+  document.querySelectorAll(".recipe").forEach((recipe) => {
+    recipe.classList.remove("active");
+  });
+  document.getElementById(id).classList.add("active");
+  document.getElementById("recipes").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+const translations = {
+  fr: {
+    home: "Accueil",
+    menu: "Menu",
+    recipes: "Notre Spécialité",
+    contact: "Contact",
+    traditional: "Cuisine Tunisienne Traditionnelle",
+    discover: "Notre Menu",
+    recipeTitle: "Nos Recettes",
+    mtabga: "Mtabga Tunisienne",
+    couscous: "Salade de fruits de mer",
+    macarouna: "Spaghetti aux fruits de mer",
+    ojja: "Ojja aux fruits de mer",
+    ingredients: "Ingrédients",
+    preparation: "Préparation",
+    mtabgaIng: "Farine, semoule, huile d'olive, oignons, tomates, harissa et épices.",
+    mtabgaPrep: "Préparer la pâte, étaler, ajouter la farce épicée, fermer et cuire dans une poêle.",
+    couscousIng: "Crevettes, calamars, moules, laitue, tomates, concombre, citron, huile d'olive et persil.",
+    couscousPrep: "Cuire les fruits de mer, les laisser refroidir, couper les légumes, puis mélanger le tout avec le citron, l'huile d'olive et le persil.",
+    macarounaIng: "Spaghetti, crevettes, calamars, moules, tomates, ail, oignons, huile d'olive, persil et épices.",
+    macarounaPrep: "Faire revenir l'ail et les oignons dans l'huile d'olive. Ajouter les fruits de mer, les tomates et les épices. Préparer les spaghetti, puis les mélanger avec la sauce. Ajouter le persil avant de servir.",
+    ojjaIng: "Crevettes, calamars, moules, œufs, tomates, poivrons, ail, harissa, huile d'olive et épices.",
+    ojjaPrep: "Faire revenir l'ail et les poivrons dans l'huile d'olive. Ajouter les tomates, la harissa et les épices. Incorporer les fruits de mer et laisser cuire. Ajouter les œufs et laisser mijoter jusqu'à cuisson.",
+    contactTitle: "Contactez-nous",
+    phone: "Téléphone :",
+    text: "Livraison :",
+    address: "Adresse :",
+    example: "Coordonnées fictives – à remplacer.",
+    thanks: "Merci de votre visite !"
+  },
+  ar: {
+    home: "الرئيسية",
+    menu: "القائمة",
+    recipes: "اختصاصاتنا",
+    contact: "اتصل بنا",
+    traditional: "المطبخ التونسي التقليدي",
+    discover: "قائمتنا",
+    recipeTitle: "وصفاتنا",
+    mtabga: "مطبقة تونسية",
+    couscous: "سلطة فواكه البحر",
+    macarouna: "سباغيتي بفواكه البحر",
+    ojja: "عجة بفواكه البحر",
+    ingredients: "المكونات",
+    preparation: "طريقة التحضير",
+    mtabgaIng: "فارينة، سميد، زيت زيتون، بصل، طماطم، هريسة وتوابل.",
+    mtabgaPrep: "حضّر العجين وافرده، أضف الحشو، أغلقه واطهه في المقلاة.",
+    couscousIng: "جمبري، حبار، بلح البحر، خس، طماطم، خيار، ليمون، زيت زيتون ومعدنوس.",
+    couscousPrep: "اطبخ فواكه البحر واتركها تبرد. قطّع الخضار ثم اخلط الجميع مع عصير الليمون وزيت الزيتون والمعدنوس.",
+    macarounaIng: "سباغيتي، جمبري، حبار، بلح البحر، طماطم، ثوم، بصل، زيت زيتون، معدنوس وتوابل.",
+    macarounaPrep: "اقلي الثوم والبصل في زيت الزيتون، ثم أضف فواكه البحر والطماطم والتوابل. اطبخ السباغيتي واخلطها مع الصلصة، ثم أضف المعدنوس قبل التقديم.",
+    ojjaIng: "جمبري، حبار، بلح البحر، بيض، طماطم، فلفل، ثوم، هريسة، زيت زيتون وتوابل.",
+    ojjaPrep: "اقلي الثوم والفلفل في زيت الزيتون. أضف الطماطم والهريسة والتوابل، ثم فواكه البحر واتركها تنضج. أضف البيض واترك العجة حتى تنضج.",
+    contactTitle: "اتصلوا بنا",
+    phone: "الهاتف:",
+    text: "التوصيل:",
+    address: "العنوان:",
+    example: "معلومات تجريبية – يجب تغييرها.",
+    thanks: "شكراً على زيارتكم!"
+  },
+  en: {
+    home: "Home",
+    menu: "Menu",
+    recipes: "Our Specialties",
+    contact: "Contact",
+    traditional: "Traditional Tunisian Cuisine",
+    discover: "Our Menu",
+    recipeTitle: "Our Recipes",
+    mtabga: "Tunisian Mtabga",
+    couscous: "Seafood Salad",
+    macarouna: "Seafood Spaghetti",
+    ojja: "Seafood Ojja",
+    ingredients: "Ingredients",
+    preparation: "Preparation",
+    mtabgaIng: "Flour, semolina, olive oil, onions, tomatoes, harissa and spices.",
+    mtabgaPrep: "Prepare and flatten the dough, add the spicy filling, close it and cook in a pan.",
+    couscousIng: "Shrimp, squid, mussels, lettuce, tomatoes, cucumber, lemon, olive oil and parsley.",
+    couscousPrep: "Cook the seafood and let it cool. Chop the vegetables, then mix everything with lemon juice, olive oil and parsley.",
+    macarounaIng: "Spaghetti, shrimp, squid, mussels, tomatoes, garlic, onions, olive oil, parsley and spices.",
+    macarounaPrep: "Fry the garlic and onions in olive oil. Add seafood, tomatoes and spices. Cook the spaghetti, then mix with the sauce. Add parsley before serving.",
+    ojjaIng: "Shrimp, squid, mussels, eggs, tomatoes, peppers, garlic, harissa, olive oil and spices.",
+    ojjaPrep: "Fry the garlic and peppers in olive oil. Add tomatoes, harissa and spices. Add the seafood and cook. Add the eggs and simmer until cooked.",
+    contactTitle: "Contact Us",
+    phone: "Phone:",
+    text: "Delivery:",
+    address: "Address:",
+    example: "Fictional details – replace these.",
+    thanks: "Thank you for visiting!"
+  }
+};
+function changeLanguage(lang) {
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    const key = element.dataset.i18n;
+    if (translations[lang][key]) {
+      element.textContent = translations[lang][key];
+    }
+  });
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+}
+</script>
+</body>
+</html>
