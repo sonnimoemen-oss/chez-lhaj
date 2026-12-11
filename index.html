@@ -46,17 +46,18 @@ nav a {
 }
 /* HERO */
 .hero {
-  position: relative;
-  min-height: 500px;
-  background: #000;
-  color: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 30px;
-  overflow: hidden;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 1;
+    min-height: 0;
+    background: #fffaf0;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0;
+    overflow: hidden;
 }
 .hero::before {
     content: "";
@@ -66,9 +67,9 @@ nav a {
     background-image: url("images/logo5.jpeg");
     background-position: center;
     background-repeat: no-repeat;
-    background-size: cover;
+    background-size: contain;
 
-    opacity: 0.85;
+    opacity: 1;
     z-index: 0;
 }
 
